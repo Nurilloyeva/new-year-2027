@@ -1,0 +1,765 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #071321;
+    color: #fff4dc;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 190, 90, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 70%, rgba(30, 120, 100, 0.08), transparent 30%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.snow,
+.snow::before,
+.snow::after {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    pointer-events: none;
+    z-index: 50;
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 55%),
+        radial-gradient(2px 2px at 80px 120px, #fff 50%, transparent 55%),
+        radial-gradient(3px 3px at 150px 80px, #fff 50%, transparent 55%),
+        radial-gradient(2px 2px at 220px 180px, #fff 50%, transparent 55%),
+        radial-gradient(4px 4px at 300px 40px, #fff 50%, transparent 55%);
+    background-size: 350px 250px;
+    animation: snowFall 18s linear infinite;
+}
+
+.snow::before {
+    content: "";
+    opacity: 0.5;
+    transform: translateX(100px);
+    animation-duration: 25s;
+}
+
+.snow::after {
+    content: "";
+    opacity: 0.3;
+    transform: translateX(-100px);
+    animation-duration: 32s;
+}
+
+@keyframes snowFall {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+header {
+    width: 100%;
+    min-height: 85px;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(5, 15, 27, 0.92);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 211, 133, 0.15);
+}
+
+.logo {
+    color: #f5c879;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+nav a {
+    color: #fff4dc;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f5c879;
+}
+
+.header-button,
+.main-button,
+.wish-button {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(135deg, #d9a84e, #f6d48b);
+    color: #17202b;
+    padding: 14px 23px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.header-button:hover,
+.main-button:hover,
+.wish-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(230, 180, 90, 0.25);
+}
+
+section {
+    padding: 95px 7%;
+}
+
+#home {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+#home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(3, 12, 24, 0.55),
+        rgba(3, 12, 24, 0.82)
+    );
+    z-index: -1;
+}
+
+.sound-toggle {
+    position: absolute;
+    top: 25px;
+    right: 7%;
+    padding: 12px 18px;
+    background: rgba(5, 15, 27, 0.75);
+    border: 1px solid #e8bd70;
+    border-radius: 30px;
+    color: #ffe3aa;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.sound-toggle:hover,
+.sound-toggle.active {
+    background: #e8bd70;
+    color: #071321;
+}
+
+.hero-content {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+    padding: 70px 0;
+}
+
+.subtitle {
+    color: #f5c879;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+#home h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+#home h1 span {
+    color: #f5c879;
+    text-shadow: 0 0 25px rgba(245, 200, 121, 0.5);
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: 0 auto 30px;
+    color: #e8e1d2;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 35px 0;
+    flex-wrap: wrap;
+}
+
+.countdown div {
+    width: 105px;
+    padding: 17px 10px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(245, 200, 121, 0.4);
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+}
+
+.countdown strong {
+    display: block;
+    color: #f5c879;
+    font-size: 35px;
+}
+
+.countdown span {
+    display: block;
+    margin-top: 7px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.main-button {
+    background: linear-gradient(135deg, #a92525, #e34b3d);
+    color: white;
+    padding: 17px 30px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading p {
+    color: #e8bd70;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    color: #fff0d2;
+}
+
+#heroes {
+    background: linear-gradient(180deg, #071321, #0d1c2b);
+}
+
+.hero-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 200, 121, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    transition: 0.4s;
+}
+
+.hero-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border-color: #e8bd70;
+}
+
+.hero-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.hero-card h3 {
+    color: #f5c879;
+    font-size: 25px;
+    margin: 23px 10px 12px;
+}
+
+.hero-card p {
+    color: #d5d0c5;
+    line-height: 1.7;
+    padding: 0 20px;
+}
+
+#wishes {
+    background: linear-gradient(135deg, #0b382e, #12513d);
+}
+
+#wishes .section-heading h2 {
+    color: #fff4dc;
+}
+
+.wish-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.wish-image {
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.wish-image img {
+    display: block;
+    width: 100%;
+    max-height: 470px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.wish-image:hover img {
+    transform: scale(1.05);
+}
+
+.wish-text > p:first-child {
+    color: #f5d28d;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.wish-text h3 {
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+.wish-text > p:nth-of-type(2) {
+    color: #e4eadf;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.wish-button {
+    background: #f1cc83;
+}
+
+#program {
+    background: #091827;
+}
+
+.program-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.program-card {
+    padding: 30px 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 200, 121, 0.2);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    border-color: #f5c879;
+    background: rgba(245, 200, 121, 0.08);
+}
+
+.program-card span {
+    font-size: 35px;
+}
+
+.program-card h3 {
+    color: #f5c879;
+    font-size: 18px;
+    margin: 20px 0 12px;
+}
+
+.program-card p {
+    color: #d2d0c8;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.program-detail {
+    margin-top: 45px;
+    padding: 40px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #142b3c, #203c4c);
+    border-radius: 12px;
+    border: 1px solid rgba(245, 200, 121, 0.25);
+}
+
+.program-detail p {
+    color: #f5c879;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.program-detail h3 {
+    font-size: 30px;
+    margin: 18px 0;
+}
+
+.program-detail span {
+    color: #f5c879;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+#wishes-wall {
+    background: linear-gradient(180deg, #0c1c2b, #10283a);
+}
+
+.wishes-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.wish-card {
+    position: relative;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 200, 121, 0.2);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.wish-card:hover {
+    transform: translateY(-5px);
+    border-color: #f5c879;
+}
+
+.wish-card p {
+    color: #e7e2d8;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.wish-card h4 {
+    color: #f5c879;
+    font-size: 15px;
+}
+
+.wish-card span {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    color: #d94b54;
+    font-size: 22px;
+}
+
+#invitation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    background: linear-gradient(135deg, #071321, #142d40);
+}
+
+.invitation-info > p {
+    color: #f5c879;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.invitation-info h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 40px;
+}
+
+.event-info {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.event-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.event-info strong {
+    color: #f5c879;
+    font-size: 28px;
+}
+
+.event-info span {
+    color: #c9c5bb;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.invitation-form {
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 200, 121, 0.3);
+    border-radius: 12px;
+}
+
+.invitation-form h2 {
+    color: #f5c879;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.invitation-form label {
+    display: block;
+    color: #e9e1d2;
+    font-size: 13px;
+    margin: 18px 0 9px;
+}
+
+.invitation-form input,
+.invitation-form select {
+    width: 100%;
+    padding: 15px;
+    background: #102438;
+    border: 1px solid rgba(245, 200, 121, 0.3);
+    border-radius: 5px;
+    color: #fff4dc;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.invitation-form input:focus,
+.invitation-form select:focus {
+    border-color: #f5c879;
+    box-shadow: 0 0 12px rgba(245, 200, 121, 0.15);
+}
+
+.invitation-form select option {
+    background: #102438;
+    color: white;
+}
+
+.invitation-form button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 17px 12px;
+    background: linear-gradient(135deg, #a92525, #e34b3d);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.invitation-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(227, 75, 61, 0.25);
+}
+
+#formMessage {
+    margin-top: 15px;
+    color: #f5c879;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    padding: 45px 7%;
+    text-align: center;
+    background: #040d17;
+    border-top: 1px solid rgba(245, 200, 121, 0.2);
+}
+
+footer h3 {
+    color: #f5c879;
+    font-size: 23px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+footer p {
+    color: #c7c2b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .program-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #invitation {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .header-button {
+        padding: 11px 15px;
+        font-size: 10px;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
+    #home {
+        min-height: 700px;
+    }
+
+    .hero-content {
+        padding-top: 90px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-cards,
+    .wish-content,
+    .wishes-list,
+    #invitation {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card img {
+        height: 320px;
+    }
+
+    .wish-content {
+        gap: 35px;
+    }
+
+    .wish-text h3 {
+        font-size: 35px;
+    }
+
+    .invitation-info h2 {
+        font-size: 38px;
+    }
+
+    .sound-toggle {
+        top: 15px;
+        right: 5%;
+    }
+}
+
+@media (max-width: 450px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .countdown div {
+        width: 75px;
+        padding: 12px 5px;
+    }
+
+    .countdown strong {
+        font-size: 27px;
+    }
+
+    .countdown span {
+        font-size: 9px;
+    }
+
+    .program-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .program-detail h3 {
+        font-size: 23px;
+    }
+
+    .invitation-form {
+        padding: 25px 18px;
+    }
+
+    .event-info {
+        gap: 20px;
+    }
+
+    .sound-toggle {
+        font-size: 10px;
+        padding: 10px 13px;
+    }
+}
